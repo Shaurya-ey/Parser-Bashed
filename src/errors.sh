@@ -3,7 +3,7 @@
 error_count = 0
 
 error() {
-    local="$1
+    local line="$1"
     local message="$2"
     printf 'Error at line %s: %s\n' "$line" "$message" >&2
     ((error_count++))
