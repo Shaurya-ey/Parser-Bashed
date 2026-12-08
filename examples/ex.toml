@@ -1,0 +1,14 @@
+title = "aerodocs"
+version = 1.5
+debug = true
+max_connect = 100
+
+[server]
+host = "localhost"
+port = 2000
+enabled = true
+
+[database]
+name = "aero_db"
+timeout = 30
+
