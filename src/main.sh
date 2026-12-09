@@ -2,8 +2,8 @@
 
 set -u
 
-base_dir="$(cd "$(dirname "{BASH_SOURCE[0]}")" && pwd)"
-source "$BASE_DIR/parser.sh"
+base_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$base_dir/parser.sh"
 
 show_help(){
     cat << 'EOF'
@@ -68,7 +68,8 @@ if parse_document "$file"; then
         for key in "${!ast_type[@]}"; do
             printf "%-30 | %-10s | %s\n" \
             "$key" \
-            "${ast_value[$key]}" \
+            "${ast_type[$key]}" \
+            "${ast_value[$key]}"
         done | sort
     fi
     exit 0

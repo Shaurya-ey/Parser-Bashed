@@ -19,21 +19,24 @@ strip_comment(){
     local i
 
     #iterating input
-    for((i=0; i<${#input}; i++)); do
+    for ((i=0; i<${#input}; i++)); do
         char="${input:i:1}"
 
         # ignores escaped char
-        if((escaped)); then
+        if ((escaped)); then
+            output+="$char"
             escaped=0
             continue
         fi
-        if[[ "$char" == "\\" && "$quote" == '"' ]]; then
+        if [[ "$char" == "\\" && "$quote" == '"' ]]; then
             escaped=1
             continue
         fi
 
         #string handling
-        if[[ -n "$quote" ]]; then
+        if [[ -n "$quote" ]]; then
+            output+="$char"
+
             if [[ "$char" == "$quote" ]]; then
                 quote=""
             fi
@@ -41,12 +44,13 @@ strip_comment(){
         fi
 
         #entering a string?
-        if[[ "$char" == '"' || "$char" == "'" ]]; then
+        if [[ "$char" == '"' || "$char" == "'" ]]; then
             quote="$char"
+            output+="$char"
             continue
         fi
 
-        if[[ "$char" == "=" ]]; then
+        if [[ "$char" == "=" ]]; then
             assign_key="${input:0:i}"
             assign_value="${input:i+1}"
             return 0

@@ -32,7 +32,7 @@ validate_value(){
     local last
 
     trim "$value"
-    value="$REPLY"
+    value="$reply"
 
     [[ -n "$value" ]] || return 1
     first="${value:0:1}"
@@ -167,7 +167,7 @@ split_array(){
 
         case "$char" in
             "[")
-                ((depth++))
+                ((++depth))
                 current+="$char"
                 ;;
             "]")
