@@ -66,7 +66,7 @@ if parse_document "$file"; then
         echo "----------------"
 
         for key in "${!ast_type[@]}"; do
-            printf "%-30 | %-10s | %s\n" \
+            printf "%-30s | %-10s | %s\n" \
             "$key" \
             "${ast_type[$key]}" \
             "${ast_value[$key]}"

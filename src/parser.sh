@@ -4,6 +4,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/ast.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/errors.sh"
 source "$(dirname "${BASH_SOURCE[0]}")/lexer.sh"
 
+
 current_table=""
 current_line=0
 
@@ -171,7 +172,7 @@ split_array(){
                 current+="$char"
                 ;;
             "]")
-                ((depth--))
+                ((--depth))
                 ((depth >= 0)) || return 1
                 current+="$char"
                 ;;
@@ -207,7 +208,7 @@ parse_table(){
     name="$reply"
 
     validate_key "$name" || {
-        error "$CURRENT_LINE" "Invalid table name"
+        error "$current_line" "Invalid table name"
         return 1
     }
     if [[ -v ast_tables["$name"] ]]; then
@@ -232,10 +233,10 @@ parse_key_value(){
         error "$current_line" "Invalid key: $key"
         return 1
     }
-    if [[ -n "value" ]] || {
+    if [[ -z "$value" ]]; then
         error "$current_line" " Missing value for key: $key"
         return 1
-    }
+    fi
 
     if [[ -n "$current_table" ]]; then
         full_key="$current_table.$key"
@@ -243,7 +244,7 @@ parse_key_value(){
         full_key="$key"
     fi
 
-    validate_value "&value" || {
+    validate_value "$value" || {
         error "$current_line" "Invalid value for key: $key"
         return 1
     }
@@ -267,7 +268,7 @@ parse_document(){
 
     while IFS= read -r line || [[ -n "$line" ]]; do
 
-        ((current_line++))
+        ((++current_line))
 
         strip_comment "$line"
         line="$reply"
@@ -283,7 +284,7 @@ parse_document(){
                 continue
             fi
 
-            if [[ "$line" != *"]" || "$line" != *"]" ]]; then
+            if [[ "$line" != *"]" ]]; then
                 error "$current_line" "Invalid table declaration"
                 continue
             fi
