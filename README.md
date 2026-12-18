@@ -5,7 +5,7 @@
 ## Installation and Setup
 **Requirements:** Bash 4.2 or newer and Linux, macOS, WSL, or compatible Bash environment
 
-**Installation:**
+<ins>**Installation:**</ins>
 ```bash
 git clone --branch v1.0 --single-branch https://github.com/Shaurya-ey/Parser-Bashed.git
 cd Parser-Bashed
@@ -18,7 +18,7 @@ OR
 3. Open the terminal in that environment.
 
    
-**Running the parser:**
+<ins>**Running the parser:**</ins>
 Run the parser with an TOML file:
 ```bash
 ./src/main.sh examples/ex.toml
